@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafaf9">
+<meta name="description" content="HandSpeak — an ASL beginner reference, hand-symbol library, lessons, review cards and live gesture demo.">
+<title>HandSpeak Studio — Learn, explore and review</title>
+<style>
+:root{color-scheme:light;--bg:#f8f8f6;--surface:#fff;--ink:#191919;--muted:#777873;--line:#e9e9e5;--soft:#f2f2ef;--accent:#a99be9;--accent-soft:#f1eeff;--green:#2f8769;--shadow:0 18px 55px rgba(18,18,18,.055);--radius:22px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(900px 380px at 85% -12%,rgba(219,213,255,.22),transparent 68%),var(--bg);color:var(--ink);font-size:15px;line-height:1.6}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(155,139,232,.35);outline-offset:3px}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(248,248,246,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(230,230,225,.88)}.nav-shell{width:min(1180px,calc(100% - 44px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:850;letter-spacing:-.04em;white-space:nowrap}.brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:11px;background:#191919;color:#fff;font-size:17px}.nav-links{display:flex;align-items:center;gap:5px}.nav-links a{color:#686963;padding:9px 13px;border-radius:999px;font-size:13px;font-weight:680;transition:.18s ease}.nav-links a:hover{background:#fff;color:var(--ink)}.nav-links a.active{color:var(--ink);background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.045)}.menu-toggle{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink)}.container{width:min(1180px,calc(100% - 44px));margin:auto}.page{display:none;animation:fadeIn .24s ease}.page.active{display:block}@keyframes fadeIn{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}.page-head{padding:64px 0 28px}.kicker{display:inline-flex;align-items:center;gap:8px;color:#777;text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:850}.kicker:before{content:"";width:18px;height:1px;background:var(--accent)}h1,h2,h3,p{margin-top:0}h1{margin:14px 0;max-width:850px;font-size:clamp(42px,7vw,76px);line-height:.99;letter-spacing:-.075em;font-weight:780}h2{font-size:clamp(25px,3vw,34px);line-height:1.12;letter-spacing:-.055em}h3{letter-spacing:-.03em}.lead{max-width:660px;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.7}.muted{color:var(--muted)}.button-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 17px;border:1px solid #191919;border-radius:999px;background:#191919;color:#fff;font-size:13px;font-weight:760;transition:transform .18s,box-shadow .18s}.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 20px rgba(0,0,0,.12)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn-light{background:#fff;color:var(--ink);border-color:var(--line)}.btn-lilac{background:var(--accent-soft);color:#5d4ba8;border-color:#e7e1ff}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel-pad{padding:24px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.section{padding:42px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.section-head h2{margin:8px 0 0}.feature-card{min-height:214px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;transition:.2s}.feature-card .icon-box{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--soft);font-size:21px}.feature-card h3{margin:18px 0 6px;font-size:19px}.feature-card p{margin:0;max-width:290px;color:var(--muted);font-size:13px}.feature-card .arrow{position:absolute;top:24px;right:24px;font-size:20px;color:#999}.feature-card:hover{border-color:#d6d0f4;transform:translateY(-2px)}.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{padding:17px 20px;border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:17px}.stat strong{display:block;font-size:27px;letter-spacing:-.06em}.stat span{color:var(--muted);font-size:12px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:6px 10px;color:#666;font-size:11px;font-weight:750;white-space:nowrap}.pill.live{background:#edf8f3;color:var(--green);border-color:#d6efe3}.pill.reference{background:#f7f4ff;color:#7463b9;border-color:#e8e2ff}.pill.warn{background:#fff8ec;color:#86602b;border-color:#f1dfc5}.notice{border:1px solid #eee5d2;background:#fffaf0;color:#78613a;padding:15px 17px;border-radius:15px;font-size:12px;line-height:1.65}.notice strong{color:#5c4828}.site-footer{border-top:1px solid var(--line);padding:24px 0 34px;color:#888;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.translator-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:18px;align-items:start;padding-bottom:48px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.panel-title h2{margin:0;font-size:19px}.video-wrap{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;background:#111;display:grid;place-items:center}#video{display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1)}.placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.74);padding:20px;font-size:13px}.placeholder span{display:block;font-size:46px;margin-bottom:8px}.controls,.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:13px}.status-dot{width:8px;height:8px;border-radius:50%;background:#b8b8b2}.status-dot.live{background:#42a67f;box-shadow:0 0 0 4px #e8f6ef}.detected{margin-top:17px;padding:18px;background:#fafaf9;border:1px solid var(--line);border-radius:17px}.eyebrow{color:#92928c;font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}#gesture{min-height:38px;margin-top:5px;font-size:25px;font-weight:780;letter-spacing:-.04em}#meaning{min-height:25px;color:#7764bd;font-weight:660;font-size:14px}.confidence{height:5px;margin-top:13px;border-radius:99px;background:#e9e8e4;overflow:hidden}#confidenceBar{height:100%;width:0;background:linear-gradient(90deg,#c7baff,#8976df);transition:width .2s}.sentence{min-height:145px;padding:17px;border:1px solid var(--line);border-radius:16px;background:#fcfcfb;font-size:19px;line-height:1.7;overflow-wrap:anywhere}.sentence.empty{color:#aaa;font-size:14px}.hint{color:var(--muted);font-size:12px;margin:13px 0 0}.live-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.live-card{padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#fff}.live-card b{display:block;font-size:12px}.live-card span{color:var(--muted);font-size:11px}
+.library-tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 14px}.search-box{flex:1 1 260px;min-height:46px;display:flex;align-items:center;gap:10px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:#fff}.search-box input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}.filter-row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 21px}.filter-btn{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#777;font-size:11px;font-weight:760}.filter-btn.active{background:#191919;color:#fff;border-color:#191919}.library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.sign-card{min-height:158px;position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:15px;border:1px solid var(--line);border-radius:17px;background:#fff;transition:.18s ease}.sign-card:hover{transform:translateY(-2px);border-color:#d4cafa;box-shadow:var(--shadow)}.sign-visual{width:45px;height:45px;margin-bottom:13px;display:grid;place-items:center;border-radius:14px;background:#f5f4f1;font-size:23px}.sign-visual.sign-photo{width:76px;height:88px;padding:3px;background:#faf9ff;overflow:hidden}.sign-visual.sign-photo img{width:100%;height:100%;object-fit:contain;display:block}.sign-visual.number-art{width:76px;height:82px;padding:3px;background:#fbfaf7}.sign-visual.number-art svg{width:100%;height:100%;display:block}.number-hand-note{display:block;margin-top:5px;color:#8175b6;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}.sign-card strong{font-size:13px;line-height:1.35}.sign-card small{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.4}.sign-card .mini-tag{position:absolute;right:10px;top:10px;font-size:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:850;color:#8174b8}.result-count{color:var(--muted);font-size:12px;margin:0 0 12px}.empty-results{display:none;padding:36px;text-align:center;color:var(--muted);border:1px dashed #ddd;border-radius:17px;background:#fff}
+.practice-card{max-width:680px;margin:0 auto;padding:34px;text-align:center}.practice-symbol{width:120px;height:120px;display:grid;place-items:center;margin:22px auto;border-radius:34px;background:#f5f3ff;font-size:62px}.practice-answer{min-height:35px;font-size:21px;font-weight:780;letter-spacing:-.04em}.practice-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:480px;margin:18px auto 0}.option-btn{padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font-size:13px;font-weight:720}.option-btn:hover{border-color:#cfc4ff;background:#faf9ff}.option-btn.correct{border-color:#abdcc7;background:#effaf4;color:#267657}.option-btn.wrong{border-color:#f0c8c8;background:#fff5f5;color:#a64a4a}.steps{counter-reset:step;display:grid;gap:10px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;padding:17px;border:1px solid var(--line);border-radius:16px;background:#fff}.step:before{counter-increment:step;content:counter(step,decimal-leading-zero);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:#705fb5;font-size:11px;font-weight:850}.step h3{margin:2px 0 4px;font-size:14px}.step p{margin:0;color:var(--muted);font-size:12px}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 28px}.lesson-card{padding:20px;border:1px solid var(--line);border-radius:17px;background:#fff}.lesson-card.has-visual{display:grid;grid-template-columns:94px 1fr;gap:14px;align-items:start}.lesson-visual{width:94px;height:126px;overflow:hidden;border-radius:13px;background:#f7f6f2;border:1px solid var(--line)}.lesson-visual img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}.lesson-number{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:#6653ac;font-weight:850;font-size:12px}.parameter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0}.parameter{padding:15px 12px;border:1px solid var(--line);border-radius:15px;background:#fff}.parameter strong{display:block;font-size:13px;margin-bottom:5px}.parameter span{display:block;color:var(--muted);font-size:11px;line-height:1.5}.chart-image{display:block;width:100%;max-width:760px;margin:15px auto 0;border:1px solid var(--line);border-radius:16px;background:white}.chart-frame,.number-chart-frame{padding:18px;border:1px solid var(--line);border-radius:18px;background:white;margin-top:18px}.number-chart-frame iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fafafa}.resource-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.resource-link{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:11px;font-weight:750}.resource-link:hover{border-color:#cfc4ff;background:#faf9ff}.sign-card small.detail{font-size:10px;color:#8a8983;line-height:1.45;margin-top:7px}.review-shell{max-width:760px;margin:0 auto 60px;padding:26px}.review-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.review-progress{height:7px;border-radius:99px;background:#efeee9;overflow:hidden;margin:14px 0 22px}.review-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8bcff,#8873df);transition:width .2s}.review-card-face{min-height:250px;padding:30px 22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#fff,#fbfaff);display:grid;place-items:center;text-align:center}.review-term{font-size:clamp(30px,6vw,48px);font-weight:850;letter-spacing:-.06em}.review-topic{margin-top:8px;color:#8175b6;font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.review-note{max-width:560px;margin:14px auto 0;color:#686963;font-size:13px;line-height:1.7}.review-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:18px}.review-stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:12px}
+.conversation-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px;align-items:start;padding-bottom:52px}.conversation-feed{min-height:290px;max-height:440px;overflow:auto;padding:17px;border:1px solid var(--line);border-radius:17px;background:#fbfbfa;display:flex;flex-direction:column;gap:12px}.chat-bubble{max-width:88%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.6}.chat-bubble small{display:block;margin-bottom:4px;font-size:9px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;opacity:.65}.chat-bubble p{margin:0}.chat-bubble.partner{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}.chat-bubble.you{align-self:flex-end;background:#f0edff;border:1px solid #e5defe;color:#51458a;border-bottom-right-radius:5px}.conversation-prompt{margin-top:14px;padding:17px;border-radius:16px;border:1px solid #e6e0ff;background:#f8f6ff}.conversation-turn{font-size:10px;color:#8a869d;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.conversation-camera .video-wrap{aspect-ratio:4/3}.conversation-camera video{display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#conversationOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:scaleX(-1)}.conversation-confidence{height:5px;margin-top:12px;border-radius:99px;background:#e9e8e4;overflow:hidden}#conversationConfidenceBar{height:100%;width:0;background:linear-gradient(90deg,#c7baff,#8976df);transition:width .2s}.conversation-supported{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:13px}.conversation-supported span{padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:11px;color:#62625c}
+.kiosk-bar{display:none;position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.kiosk-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.kiosk-brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:15px}.kiosk-brand span{width:32px;height:32px;border-radius:11px;background:#191919;color:white;display:grid;place-items:center}.kiosk-actions{display:flex;align-items:center;gap:7px;overflow-x:auto}.kiosk-nav-btn,.kiosk-exit-btn{flex:0 0 auto;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#5e5e59;font-size:12px;font-weight:780}.kiosk-nav-btn.active{background:#f1eeff;color:#5c4ba1}.kiosk-exit-btn{background:#191919;color:#fff;border-color:#191919}.kiosk-mode .site-header,.kiosk-mode .site-footer{display:none}.kiosk-mode .kiosk-bar{display:block}.kiosk-demo-card{margin:0 0 18px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}.kiosk-demo-tools{grid-column:1/-1;border-top:1px solid var(--line);padding-top:15px}.demo-chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.demo-chip{min-height:43px;padding:0 14px;border:1px solid #e4e0f2;border-radius:13px;background:#faf9ff;color:#51458a;font-size:12px;font-weight:780}.demo-mode-label{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#fff5e8;border:1px solid #f1dfc5;color:#86602b;font-size:10px;font-weight:850;text-transform:uppercase}.conversation-fallback{margin-top:15px;padding:14px;border:1px solid #eee8d8;border-radius:15px;background:#fffdf8}
+/* Action-triggered Master Permission Modal */
+.master-gate{display:none;position:fixed;inset:0;z-index:999;background:rgba(25,25,25,.38);backdrop-filter:blur(10px);place-items:center;padding:20px}
+.master-gate.open{display:grid}
+.gate-card{width:min(450px,100%);padding:28px 24px;text-align:center}
+.gate-mark{width:50px;height:50px;margin:0 auto 12px;border-radius:15px;background:#191919;color:#fff;display:grid;place-items:center;font-size:21px}
+.gate-action-pill{display:inline-block;margin:6px 0 12px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:#5d4ba8;font-size:11px;font-weight:780}
+.gate-input{min-height:42px;width:100%;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fafaf8;text-align:center;font-family:ui-monospace,monospace;letter-spacing:.18em;font-size:15px;font-weight:750}
+.gate-code-box{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.menu-toggle{display:grid;place-items:center}.nav-links{display:none;position:absolute;left:16px;right:16px;top:68px;padding:10px;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.nav-links.open{display:flex}.translator-layout,.conversation-layout{grid-template-columns:1fr}.library-grid{grid-template-columns:repeat(3,1fr)}.grid-3{grid-template-columns:1fr 1fr}.parameter-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.nav-shell,.container{width:calc(100% - 28px)}.grid-2,.grid-3,.lesson-grid,.practice-options{grid-template-columns:1fr}.library-grid{grid-template-columns:repeat(2,1fr)}.parameter-grid{grid-template-columns:1fr 1fr}.kiosk-demo-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ACTION-TRIGGERED MASTER PERMISSION MODAL -->
+<div class="master-gate" id="masterGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="panel gate-card">
+    <div class="gate-mark">✳</div>
+    <span class="kicker" style="justify-content:center">Master Control Permission</span>
+    <h2 id="gateTitle" style="margin:8px 0 4px">Permission required</h2>
+    <div class="gate-action-pill" id="gateActionLabel">Action requested</div>
+    <p class="muted" id="gateStatusText" style="font-size:13px;margin-bottom:16px">Asking Master Control for permission before running this action…</p>
+    <div class="button-row" style="justify-content:center">
+      <button type="button" class="btn" id="gateRequestBtn">Send request again ↗</button>
+      <button type="button" class="btn btn-light" id="gateCancelBtn">Cancel</button>
+    </div>
+    <div class="gate-code-box">
+      <p class="muted" style="font-size:11px;margin:0 0 8px">Running standalone over <code>file://</code>? Enter the 6-digit Station Code from Master Control:</p>
+      <div class="button-row" style="justify-content:center;flex-wrap:nowrap">
+        <input class="gate-input" id="gateCodeInput" type="text" maxlength="6" placeholder="000000" aria-label="6-digit station code">
+        <button type="button" class="btn btn-lilac" id="gateCodeBtn">Verify</button>
+      </div>
+      <div id="gateCodeError" style="min-height:18px;font-size:11px;color:#a64a4a;margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<header class="site-header"><div class="nav-shell">
+  <a class="brand" href="#overview" data-route="overview"><span class="brand-mark">✳</span> handspeak</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+    <a href="#overview" data-route="overview" class="active">Overview</a>
+    <a href="#learn" data-route="learn">Learn basics</a>
+    <a href="#library" data-route="library">Sign library</a>
+    <a href="#review" data-route="review">Review</a>
+    <a href="#conversation" data-route="conversation">Conversation</a>
+    <a href="#practice" data-route="practice">Quiz</a>
+    <a href="#studio" data-route="studio">Live studio</a>
+    <a href="#about" data-route="about">About</a>
+  </nav>
+  <span class="pill warn" id="masterHeaderPill">Actions require Master approval</span>
+</div></header>
+
+<div class="kiosk-bar" id="kioskBar"><div class="container kiosk-inner"><div class="kiosk-brand"><span>✳</span> HandSpeak Exhibition</div><div class="kiosk-actions"><button class="kiosk-nav-btn" type="button" data-kiosk-route="overview">Home</button><button class="kiosk-nav-btn" type="button" data-kiosk-route="learn">Learn</button><button class="kiosk-nav-btn" type="button" data-kiosk-route="library">Library</button><button class="kiosk-nav-btn" type="button" data-kiosk-route="conversation">Conversation</button><button class="kiosk-nav-btn" type="button" data-kiosk-route="studio">Live demo</button><button class="kiosk-nav-btn" type="button" data-kiosk-route="practice">Quiz</button><button class="kiosk-exit-btn" id="exitKioskBtn" type="button">Exit mode ×</button></div></div></div>
+
+<main class="container">
+  <section class="page active" id="page-overview" data-page="overview">
+    <section class="page-head"><span class="kicker">A small tool for better connection</span><h1>Your hands.<br>More ways to say it.</h1><p class="lead">Learn ASL starter vocabulary, explore fingerspelling and numbers, review what you learn, and try a small live gesture demo — all in one calm, simple space.</p><div class="button-row" style="margin-top:25px"><a class="btn" href="#studio" data-route="studio">Open live studio <span>↗</span></a><a class="btn btn-light" href="#library" data-route="library">Explore the library</a><button class="btn btn-lilac" id="enterKioskBtn" type="button">Start exhibition mode ⛶</button></div>
+      <div class="stat-strip"><div class="stat"><strong>07</strong><span>camera-recognized gestures</span></div><div class="stat"><strong>26</strong><span>ASL fingerspelling letters</span></div><div class="stat"><strong id="entryTotalStat">100+</strong><span>reference entries &amp; symbols</span></div></div>
+    </section>
+    <section class="section" style="padding-top:12px"><div class="section-head"><div><span class="kicker">Find your way around</span><h2>One place, eight spaces.</h2></div><p class="muted" style="max-width:330px;font-size:13px;margin:0">Any action below asks Master Control for permission first.</p></div>
+      <div class="grid-3">
+        <a class="panel feature-card" href="#learn" data-route="learn"><span class="icon-box">✋</span><span class="arrow">↗</span><div><h3>Learn basics</h3><p>Start with handshape, movement, facial grammar and useful first signs.</p></div></a>
+        <a class="panel feature-card" href="#library" data-route="library"><span class="icon-box">⌘</span><span class="arrow">↗</span><div><h3>Sign library</h3><p>Explore the ASL alphabet, numbers, starter vocabulary and everyday hand symbols.</p></div></a>
+        <a class="panel feature-card" href="#review" data-route="review"><span class="icon-box">▤</span><span class="arrow">↗</span><div><h3>Review cards</h3><p>Flip through beginner vocabulary and mark the signs you remember.</p></div></a>
+        <a class="panel feature-card" href="#practice" data-route="practice"><span class="icon-box">✳</span><span class="arrow">↗</span><div><h3>Quick quiz</h3><p>Check the seven preset meanings used by the live camera demo.</p></div></a>
+        <a class="panel feature-card" href="#conversation" data-route="conversation"><span class="icon-box">💬</span><span class="arrow">↗</span><div><h3>Conversation practice</h3><p>Take turns in a guided hand-gesture chat using the camera.</p></div></a>
+        <a class="panel feature-card" href="#studio" data-route="studio"><span class="icon-box">◉</span><span class="arrow">↗</span><div><h3>Live studio</h3><p>Try the seven hand gestures currently supported by the browser model.</p></div></a>
+        <a class="panel feature-card" href="#about" data-route="about"><span class="icon-box">ⓘ</span><span class="arrow">↗</span><div><h3>About &amp; sources</h3><p>Understand the difference between a gesture demo and a real sign language.</p></div></a>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0"><div class="notice"><strong>A note on accuracy:</strong> HandSpeak is an educational gesture demo, not a full sign-language translator. Only the seven gestures listed as “Live” are recognized by the included pretrained model.</div></section>
+  </section>
+
+  <section class="page" id="page-studio" data-page="studio">
+    <section class="page-head"><span class="kicker">01 / Live studio</span><h1>Make a sign.<br>See a word.</h1><p class="lead">A simple camera experiment that recognizes a small set of preset hand gestures and builds a sentence from them.</p></section>
+    <section class="panel kiosk-demo-card" id="studioFallbackCard">
+      <div><span class="demo-mode-label">Exhibition backup · Works without camera recognition</span><h2>Camera or internet unavailable?</h2><p class="muted" style="font-size:12px;margin:0">Tap a sample gesture below to simulate how HandSpeak maps the seven preset categories.</p><span id="studioFallbackMessage" style="font-size:11px;color:#777873;display:block;margin-top:6px">Built-in guided demo ready.</span></div>
+      <div class="button-row"><button class="btn btn-light" id="startStudioDemoBtn" type="button">Start guided demo</button><button class="btn btn-light" id="stopStudioDemoBtn" type="button" hidden>Exit demo</button></div>
+      <div class="kiosk-demo-tools" id="studioDemoTools" hidden><div class="demo-chip-grid" id="studioDemoButtons"></div><div class="button-row"><button class="btn btn-light" type="button" id="speakStudioDemoBtn">Speak sample sentence</button><button class="btn btn-light" type="button" id="copyStudioDemoBtn">Copy sample sentence</button><button class="btn btn-light" type="button" id="resetStudioDemoBtn">Reset samples</button></div></div>
+    </section>
+    <section class="translator-layout">
+      <div class="panel panel-pad"><div class="panel-title"><h2>Camera preview</h2><span class="pill" id="cameraPill">Camera off</span></div>
+        <div class="video-wrap"><video id="video" autoplay playsinline muted></video><canvas id="overlay"></canvas><div class="placeholder" id="placeholder"><div><span>✋</span>Camera preview appears here<br>when you start the camera.</div></div></div>
+        <div class="controls"><button class="btn" id="startBtn">Start camera <span>↗</span></button><button class="btn btn-light" id="stopBtn" disabled>Stop camera</button></div>
+        <div class="status"><i class="status-dot" id="statusDot"></i><span id="statusText">Camera is off</span></div>
+        <div class="detected"><div class="eyebrow">Currently recognized</div><div id="gesture">Waiting for a gesture…</div><div id="meaning">Show one hand clearly to the camera.</div><div class="confidence"><div id="confidenceBar"></div></div></div>
+      </div>
+      <div class="panel panel-pad"><div class="panel-title"><h2>Your sentence</h2><span class="pill live">Live words</span></div>
+        <div id="sentence" class="sentence empty">Recognized words will appear here. Hold each gesture steady briefly to add it.</div>
+        <div class="actions"><button class="btn" id="speakBtn" disabled>▶ Speak</button><button class="btn btn-light" id="copyBtn" disabled>Copy text</button><button class="btn btn-light" id="clearBtn">Clear</button></div>
+        <p class="hint">A gesture is added after it stays stable briefly.</p>
+        <div class="panel-title" style="margin-top:27px"><h2>Recognized by this model</h2><a href="#library" data-route="library" class="muted" style="font-size:11px">Full library ↗</a></div>
+        <div class="live-list"><div class="live-card"><b>👋 Open palm</b><span>Hello</span></div><div class="live-card"><b>👍 Thumbs up</b><span>Yes / Good</span></div><div class="live-card"><b>👎 Thumbs down</b><span>No</span></div><div class="live-card"><b>✌️ Victory</b><span>Peace</span></div><div class="live-card"><b>☝️ Pointing up</b><span>I / Me</span></div><div class="live-card"><b>✊ Closed fist</b><span>Stop</span></div><div class="live-card"><b>🤟 I love you</b><span>I love you</span></div></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-library" data-page="library">
+    <section class="page-head"><span class="kicker">02 / Browse &amp; explore</span><h1>A library of<br>hand expressions.</h1><p class="lead">Search across ASL fingerspelling, numbers, common vocabulary, camera gestures and everyday hand-symbol emojis.</p></section>
+    <section style="padding-bottom:60px">
+      <div class="notice"><strong>ASL reference:</strong> ASL is a full language with its own grammar. The camera detects seven preset gestures; the other entries are for learning and reference.</div>
+      <div class="chart-frame"><div class="section-head" style="margin-bottom:8px"><div><span class="kicker">Fingerspelling visual guide</span><h2 style="font-size:23px;margin-top:8px">ASL alphabet · A to Z</h2></div><span class="pill reference">26 letters</span></div><a href="https://www.ava.me/asl/alphabet" target="_blank" rel="noopener"><img class="chart-image" src="https://cdn.prod.website-files.com/5f0a377561756321899b9e96/66c7beda01b191ab8f26cedf_asl-alphabet.png" alt="ASL alphabet A to Z"></a></div>
+      <div class="library-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="librarySearch" type="search" placeholder="Search letters, numbers, signs or symbols…" aria-label="Search the library"></label><span class="pill" id="libraryTotal">— entries</span></div>
+      <div class="filter-row"><button class="filter-btn active" data-filter="all">All entries</button><button class="filter-btn" data-filter="live">Live recognition</button><button class="filter-btn" data-filter="alphabet">ASL A–Z</button><button class="filter-btn" data-filter="numbers">ASL numbers</button><button class="filter-btn" data-filter="vocabulary">ASL vocabulary</button><button class="filter-btn" data-filter="symbols">Everyday symbols</button></div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p><div class="library-grid" id="libraryGrid"></div><div class="empty-results" id="emptyResults">No matching entries.</div>
+      <div class="number-chart-frame"><div class="section-head" style="margin-bottom:8px"><div><span class="kicker">Number handshapes</span><h2 style="font-size:23px;margin-top:8px">ASL numbers · 0 to 20</h2></div><a class="resource-link" href="https://deafchildren.org/wp-content/uploads/2019/07/ASL-Numbers-ASDC.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div><iframe title="ASL numbers 0 to 20 chart" loading="lazy" src="https://deafchildren.org/wp-content/uploads/2019/07/ASL-Numbers-ASDC.pdf#page=1&view=FitH"></iframe></div>
+    </section>
+  </section>
+
+  <section class="page" id="page-learn" data-page="learn">
+    <section class="page-head"><span class="kicker">03 / Start here</span><h1>Learn the basics.<br>One sign at a time.</h1><p class="lead">Learn how ASL signs are built, try useful greetings, and explore fingerspelling and numbers.</p><div class="button-row" style="margin-top:20px"><a class="btn" href="#review" data-route="review">Start review cards ↗</a><a class="btn btn-light" href="#library" data-route="library">Browse all entries</a></div></section>
+    <section class="section" style="padding-top:4px"><div class="parameter-grid"><div class="parameter"><strong>Handshape</strong><span>How the fingers and thumb are arranged.</span></div><div class="parameter"><strong>Orientation</strong><span>Which way the palm and fingers face.</span></div><div class="parameter"><strong>Location</strong><span>Where the sign is made near the body.</span></div><div class="parameter"><strong>Movement</strong><span>How the hand travels, turns or repeats.</span></div><div class="parameter"><strong>Face &amp; body</strong><span>Expressions change meaning and grammar.</span></div></div>
+      <div class="lesson-grid">
+        <article class="lesson-card has-visual"><div class="lesson-visual"><img loading="lazy" src="https://framerusercontent.com/images/HftfOq15g9I2o0WYKNp2dhlDQ.gif" alt="HELLO"></div><div><span class="lesson-number">01</span><h3>HELLO / HI</h3><p>Flat hand beside forehead, palm out, move away smoothly.</p><a class="resource-link" href="https://www.aisa.solutions/asl/signs/hello" target="_blank" rel="noopener">Watch HELLO ↗</a></div></article>
+        <article class="lesson-card has-visual"><div class="lesson-visual"><img loading="lazy" src="https://framerusercontent.com/images/v7RU9u1wO9NoLNnDHi7UbJKcSNw.gif" alt="BYE"></div><div><span class="lesson-number">02</span><h3>GOODBYE / BYE</h3><p>Open hand near shoulder, fold fingers down and up.</p><a class="resource-link" href="https://www.aisa.solutions/asl/signs/bye" target="_blank" rel="noopener">Watch BYE ↗</a></div></article>
+        <article class="lesson-card has-visual"><div class="lesson-visual"><img loading="lazy" src="https://framerusercontent.com/images/AoHnODN1F23v0NRbKp04RFkuVo.gif" alt="THANK YOU"></div><div><span class="lesson-number">03</span><h3>THANK YOU</h3><p>Flat hand near lips moving forward and slightly down.</p><a class="resource-link" href="https://www.aisa.solutions/asl/signs/thank-you" target="_blank" rel="noopener">Watch THANK YOU ↗</a></div></article>
+        <article class="lesson-card has-visual"><div class="lesson-visual"><img loading="lazy" src="https://framerusercontent.com/images/SWECtqXckeeJXt4zEgam3hcyi0.gif" alt="PLEASE"></div><div><span class="lesson-number">04</span><h3>PLEASE</h3><p>Flat hand on center of chest rubbing small circles.</p><a class="resource-link" href="https://www.aisa.solutions/asl/signs/please" target="_blank" rel="noopener">Watch PLEASE ↗</a></div></article>
+        <article class="lesson-card"><span class="lesson-number">05</span><h3>HOW ARE YOU?</h3><p>Eyebrows and facial grammar mark this question phrase.</p><a class="resource-link" href="https://www.youtube.com/watch?v=CGqXy3JOZRs&t=62s" target="_blank" rel="noopener">Watch lesson ↗</a></article>
+        <article class="lesson-card"><span class="lesson-number">06</span><h3>DEAF &amp; HEARING</h3><p>Distinct ASL vocabulary items.</p><a class="resource-link" href="https://www.youtube.com/watch?v=CGqXy3JOZRs&t=189s" target="_blank" rel="noopener">DEAF ↗</a> <a class="resource-link" href="https://www.youtube.com/watch?v=CGqXy3JOZRs&t=200s" target="_blank" rel="noopener">HEARING ↗</a></article>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-review" data-page="review">
+    <section class="page-head"><span class="kicker">04 / Remember what you learn</span><h1>Review. Recall.<br>Repeat.</h1></section>
+    <section class="panel review-shell">
+      <div class="review-top"><span class="pill reference">ASL STARTER DECK</span><span class="pill" id="reviewCounter">1 / 12</span></div>
+      <div class="review-progress"><span id="reviewProgressBar"></span></div>
+      <div class="review-card-face"><div><div class="review-topic" id="reviewTopic">GREETING</div><div class="review-term" id="reviewTerm">HELLO</div><p class="muted" style="font-size:12px;margin:12px 0 0" id="reviewPrompt"></p><div id="reviewNote" class="review-note" hidden></div></div></div>
+      <div class="review-actions"><button class="btn btn-light" id="revealReview">Reveal learning note</button><button class="btn btn-light" id="againReview">Review again</button><button class="btn" id="knownReview">I know this ✓</button></div>
+      <div class="review-stats"><span>Learned: <strong id="reviewKnown">0</strong></span><span>Remaining: <strong id="reviewRemaining">12</strong></span></div>
+      <div class="button-row" style="justify-content:center;margin-top:18px"><button class="resource-link" id="restartReview" type="button">Restart deck ↻</button></div>
+      <div id="reviewComplete" class="notice" style="display:none;margin-top:18px"><strong>Deck complete.</strong> Restart to go through them again.</div>
+    </section>
+  </section>
+
+  <section class="page" id="page-conversation" data-page="conversation">
+    <section class="page-head"><span class="kicker">05 / Guided practice</span><h1>Let’s have a<br>hand-sign chat.</h1></section>
+    <section class="conversation-layout">
+      <div class="panel panel-pad"><div class="panel-title"><h2>Conversation</h2><span class="pill reference">Guided role-play</span></div>
+        <div class="conversation-feed" id="conversationFeed" aria-live="polite"></div>
+        <div class="conversation-prompt"><div class="conversation-turn" id="conversationTurnCount">TURN 1 OF 6</div><div class="eyebrow">Your turn</div><strong id="conversationPromptTitle"></strong><p id="conversationPromptNote" class="muted" style="font-size:12px;margin:4px 0 0"></p></div>
+        <div class="controls"><button class="btn btn-light" id="conversationSkipBtn" type="button">Skip this prompt</button><button class="btn" id="conversationRestartBtn" type="button">Restart conversation ↻</button></div>
+      </div>
+      <div class="panel panel-pad conversation-camera"><div class="panel-title"><h2>Camera practice</h2><span class="pill" id="conversationPill">Camera off</span></div>
+        <div class="video-wrap"><video id="conversationVideo" autoplay playsinline muted></video><canvas id="conversationOverlay"></canvas><div class="placeholder" id="conversationPlaceholder"><div><span>✋</span>Start camera to answer prompts.</div></div></div>
+        <div class="controls"><button class="btn" id="conversationStartBtn" type="button">Start camera ↗</button><button class="btn btn-light" id="conversationStopBtn" type="button" disabled>Stop camera</button></div>
+        <div class="status"><i class="status-dot" id="conversationStatusDot"></i><span id="conversationStatusText">Camera is off</span></div>
+        <div class="detected"><div class="eyebrow">Currently detected</div><div id="conversationDetected" style="font-size:21px;font-weight:780;margin-top:5px">Waiting for a gesture…</div><div id="conversationMeaning" class="muted" style="font-size:12px">Show one of the supported gestures.</div><div class="conversation-confidence"><div id="conversationConfidenceBar"></div></div></div>
+        <div class="conversation-fallback"><span class="demo-mode-label">Backup · no camera required</span><div class="demo-chip-grid" id="conversationDemoButtons"></div><span id="conversationDemoStatus" style="font-size:11px;color:#777">Ready for a sample reply.</span></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="page" id="page-practice" data-page="practice">
+    <section class="page-head"><span class="kicker">06 / Quick demo quiz</span><h1>Check what<br>you remember.</h1></section>
+    <section class="section" style="padding-top:4px"><div class="panel practice-card">
+      <span class="pill">GESTURE MATCH · <span id="questionNumber">1 / 7</span></span><div class="practice-symbol" id="practiceSymbol">👋</div><h2 style="font-size:25px;margin-bottom:7px">What does this gesture map to?</h2>
+      <div class="practice-options" id="practiceOptions"></div><div class="practice-answer" id="practiceFeedback" aria-live="polite" style="margin-top:18px"></div><div class="button-row" style="justify-content:center;margin-top:14px"><button class="btn" id="nextQuestion" disabled>Next gesture →</button><button class="btn btn-light" id="restartQuiz" style="display:none">Try again</button></div><p class="hint" id="scoreText">Score: 0 correct</p>
+    </div></section>
+  </section>
+
+  <section class="page" id="page-about" data-page="about">
+    <section class="page-head"><span class="kicker">07 / About HandSpeak</span><h1>Clear about what<br>it can do.</h1><p class="lead">HandSpeak is a beginner ASL learning companion and 7-gesture camera demo supervised by Master Control.</p></section>
+    <div class="notice" style="margin-bottom:50px"><strong>Sign languages are full languages.</strong> The seven camera outputs are gesture-to-English labels, not ASL translation. Live video is processed locally in your browser by MediaPipe.</div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><span>© 2026 HandSpeak Studio</span><span>Supervised by Master Control</span></div></footer>
+
+<script>
+const nav=document.getElementById('mainNav'),menuToggle=document.getElementById('menuToggle');
+const pageTitles={overview:'HandSpeak Studio',learn:'Learn ASL Basics — HandSpeak',library:'Sign Library — HandSpeak',review:'Review Cards — HandSpeak',conversation:'Conversation Practice — HandSpeak',practice:'Quick Quiz — HandSpeak',studio:'Live Studio — HandSpeak',about:'About — HandSpeak'};
+function navigate(page){if(!pageTitles[page])page='overview';document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));document.querySelectorAll('[data-route]').forEach(el=>el.classList.toggle('active',el.dataset.route===page));document.title=pageTitles[page];nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'instant'});if(page==='library')renderLibrary();window.dispatchEvent(new CustomEvent('handspeak:routechange',{detail:{page}}));}
+window.navigate=navigate;
+document.addEventListener('click',e=>{const link=e.target.closest('[data-route]');if(link){e.preventDefault();const page=link.dataset.route;history.pushState({page},'',`#${page}`);navigate(page);}});
+window.addEventListener('popstate',()=>navigate(location.hash.slice(1)||'overview'));
+menuToggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
+
+const liveEntries=[['👋','Open palm','Hello','MediaPipe preset · Open_Palm'],['👍','Thumbs up','Yes / Good','MediaPipe preset · Thumb_Up'],['👎','Thumbs down','No','MediaPipe preset · Thumb_Down'],['✌️','Victory','Peace','MediaPipe preset · Victory'],['☝️','Pointing up','I / Me','MediaPipe preset · Pointing_Up'],['✊','Closed fist','Stop','MediaPipe preset · Closed_Fist'],['🤟','I love you','I love you','MediaPipe preset · ILoveYou']].map(([visual,name,meaning,detail])=>({group:'live',visual,name,meaning,detail}));
+const alphabetNotes={A:'Closed fist; thumb rests along the side of the index finger.',B:'Flat hand; fingers together and thumb folded across the palm.',C:'Curved hand making a C shape.',D:'Index finger up; other fingers and thumb form a small circle.',E:'Fingers curl down toward the thumb.',F:'Thumb and index finger touch; the other three fingers extend.',G:'Index finger and thumb point sideways.',H:'Index and middle fingers extend together sideways.',I:'Little finger extends while the others close.',J:'Little finger traces a J in the air; movement is essential.',K:'Index and middle fingers extend with the thumb between them.',L:'Index finger and thumb form an L angle.',M:'Thumb is tucked under three fingers.',N:'Thumb is tucked under two fingers.',O:'Fingertips curve toward the thumb to form an O.',P:'A K-like handshape points downward.',Q:'A G-like handshape points downward.',R:'Index and middle fingers cross.',S:'Closed fist with thumb across the fingers.',T:'Thumb is tucked between the index and middle fingers.',U:'Index and middle fingers extend together.',V:'Index and middle fingers extend apart.',W:'Three fingers extend and spread.',X:'Index finger hooks at the knuckle.',Y:'Thumb and little finger extend.',Z:'Index finger draws a Z in the air; movement is essential.'};
+const alphabetEntries='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter=>({group:'alphabet',visual:letter,name:`Letter ${letter}`,meaning:'ASL fingerspelling',detail:alphabetNotes[letter]}));
+const numberNotes={0:'Thumb and index finger touch to form an O.',1:'Raise the index finger.',2:'Raise index and middle fingers.',3:'Raise thumb, index and middle fingers.',4:'Raise four fingers; fold thumb across palm.',5:'Spread all five fingers.',6:'Thumb touches little finger.',7:'Thumb touches ring finger.',8:'Thumb touches middle finger.',9:'Thumb touches index finger.',10:'Thumbs-up handshape with small shake.',11:'1 handshape with repeated movement.',12:'2 handshape with repeated movement.',13:'3 handshape with repeated movement.',14:'4 handshape with repeated movement.',15:'5 handshape with repeated movement.',16:'6 handshape with small twist.',17:'7 handshape with small twist.',18:'8 handshape with small twist.',19:'9 handshape with small twist.',20:'Thumb and index tap together.'};
+const numberEntries=Array.from({length:21},(_,n)=>({group:'numbers',visual:String(n),number:n,name:`Number ${n}`,meaning:'ASL number handshape',detail:numberNotes[n]}));
+const vocabData=[['👋','HELLO / HI','Greeting','Start by getting visual attention.'],['↘','GOODBYE','Greeting','Fold fingers toward palm.'],['🤝','NICE TO MEET YOU','Greeting','Two-part phrase.'],['❔','HOW ARE YOU?','Question','Facial grammar marks the question.'],['🙏','THANK YOU','Courtesy','Move flat hand from lips forward.'],['♡','PLEASE','Courtesy','Flat hand circles on chest.'],['✦','SORRY','Courtesy','Fist circles on chest.'],['✓','YOU’RE WELCOME','Courtesy','See video dictionary.'],['🆘','HELP','Everyday','See video dictionary.'],['＋','MORE','Everyday','Fingertips tap together.'],['■','FINISHED','Everyday','Five-hands flick outward.'],['🙂','GOOD','Description'],['☁','BAD','Description'],['☺','FINE','Description'],['😴','TIRED','Description'],['🍽','HUNGRY','Description'],['🧍','BUSY','Description'],['🙋','MY NAME','Introduction'],['👂','DEAF','Identity'],['🗣','HEARING','Identity'],['🎓','STUDENT','Noun'],['👪','FAMILY','Noun'],['🫂','FRIEND','Noun'],['🏫','SCHOOL','Place'],['💧','WATER','Noun'],['🍎','EAT','Action'],['🥤','DRINK','Action'],['🏠','HOME','Place'],['🚻','BATHROOM','Place'],['❤️','LOVE','Feeling'],['➜','WANT','Verb'],['✋','NEED','Verb'],['👍','LIKE','Verb'],['❓','WHAT','Wh-question'],['👤','WHO','Wh-question'],['📍','WHERE','Wh-question'],['⏰','WHEN','Wh-question'],['💭','WHY','Wh-question'],['🧩','HOW','Wh-question'],['🙅','DON’T UNDERSTAND','Phrase'],['💡','UNDERSTAND','Phrase'],['🤫','SLOW DOWN','Phrase'],['🔁','AGAIN','Phrase']];
+const vocabEntries=vocabData.map(r=>({group:'vocabulary',visual:r[0],name:r[1],meaning:r[2],detail:r[3]||'ASL vocabulary prompt'}));
+const symbolsData=[['👋','Wave','Hello / goodbye','Everyday gesture.'],['✋','Raised hand','Stop / wait','Everyday gesture.'],['🖐️','Open hand','Pause / five','Everyday symbol.'],['👍','Thumbs up','Approval','Everyday gesture.'],['👎','Thumbs down','Disapproval','Everyday gesture.'],['👌','OK sign','Okay','Everyday gesture.'],['✌️','V sign','Peace','Everyday gesture.'],['🤞','Fingers crossed','Hope','Everyday gesture.'],['🤟','I love you hand','I love you','ASL-inspired emoji.'],['🤘','Rock horns','Music / energy','Everyday symbol.'],['🤙','Call me','Call me','Everyday symbol.'],['🫶','Heart hands','Love / support','Emoji symbol.'],['🫰','Finger heart','Affection','Emoji symbol.'],['🤏','Pinched fingers','Small amount','Emoji symbol.'],['🤌','Pinched fingertips','Emphasis','Emoji symbol.'],['🫵','Pointing at you','You','Directional symbol.'],['👉','Point right','Direction','Directional symbol.'],['👈','Point left','Direction','Directional symbol.'],['👇','Point down','Below','Directional symbol.'],['☝️','Index up','Attention','Everyday symbol.'],['🙌','Raised hands','Celebration','Everyday gesture.'],['👏','Clapping','Applause','Everyday gesture.'],['🙏','Folded hands','Thanks / please','Everyday gesture.'],['👐','Open hands','Welcome','Everyday gesture.'],['🤲','Palms up','Asking','Everyday gesture.'],['🤝','Handshake','Agreement','Everyday gesture.'],['🤜','Right fist','Fist bump','Everyday gesture.'],['🤛','Left fist','Fist bump','Everyday gesture.'],['🫱','Rightwards hand','Direction','Emoji symbol.'],['🫲','Leftwards hand','Direction','Emoji symbol.'],['🫳','Palm down','Lowering','Emoji symbol.'],['🫴','Palm up','Offering','Emoji symbol.'],['🖖','Vulcan salute','Greeting','Pop-culture symbol.'],['💪','Flexed biceps','Strength','Emoji symbol.'],['✊','Raised fist','Solidarity','Everyday gesture.'],['🤷','Shrug','Not sure','Body gesture.']];
+const symbolEntries=symbolsData.map(r=>({group:'symbols',visual:r[0],name:r[1],meaning:r[2],detail:r[3]}));
+const entries=[...liveEntries,...alphabetEntries,...numberEntries,...vocabEntries,...symbolEntries];
+document.getElementById('entryTotalStat').textContent=String(entries.length);
+
+const grid=document.getElementById('libraryGrid'),search=document.getElementById('librarySearch'),count=document.getElementById('resultCount'),total=document.getElementById('libraryTotal'),empty=document.getElementById('emptyResults');
+let activeFilter='all';
+function numberSignSvg(n){
+  const skin='#e4bd98',stroke='#8f705b';
+  if(n===0)return `<svg viewBox="0 0 86 88"><path d="M24 57 Q13 46 21 35 L34 17 Q41 8 48 17 L64 37 Q72 49 59 61 L45 73 Q34 76 24 57Z" fill="${skin}" stroke="${stroke}" stroke-width="3"/><ellipse cx="44" cy="39" rx="10" ry="13" fill="#fbfaf7" stroke="${stroke}" stroke-width="3"/></svg>`;
+  if(n===10)return `<svg viewBox="0 0 86 88"><rect x="26" y="44" width="38" height="34" rx="15" fill="${skin}" stroke="${stroke}" stroke-width="3"/><path d="M48 48 Q57 36 62 21 Q65 10 57 8 Q50 7 47 19 L39 39" fill="${skin}" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/></svg>`;
+  const xs=[22,33,44,55];let r=[],c=-1,t=false,m='';
+  if(n===1)r=[0];else if(n===2)r=[0,1];else if(n===3){r=[0,1];t=true;}else if(n===4)r=[0,1,2,3];else if(n===5){r=[0,1,2,3];t=true;}else if(n>=6&&n<=9){r=[0,1,2,3];c={6:3,7:2,8:1,9:0}[n];}else if(n>=11&&n<15){r=Array.from({length:n-10},(_,i)=>i);m='↕';}else if(n===15){r=[0,1,2,3];t=true;m='↕';}else if(n>=16&&n<=19){r=[0,1,2,3];c={16:3,17:2,18:1,19:0}[n];m='↻';}else if(n===20){r=[0];c=0;m='↕';}
+  const f=xs.map((x,i)=>`<rect x="${x}" y="${r.includes(i)?8:29}" width="8" height="${r.includes(i)?43:23}" rx="4" fill="${skin}" stroke="${stroke}" stroke-width="2.4"/>`).join('');
+  let th=`<path d="M25 55 Q18 52 18 60" fill="none" stroke="${stroke}" stroke-width="8" stroke-linecap="round"/>`;
+  if(t)th=`<path d="M27 54 Q17 45 8 48" fill="none" stroke="${stroke}" stroke-width="8" stroke-linecap="round"/>`;
+  if(c>=0){const tg=xs[c]+4;th=`<path d="M26 55 Q${tg-5} 47 ${tg} 35" fill="none" stroke="${stroke}" stroke-width="8" stroke-linecap="round"/><circle cx="${tg}" cy="35" r="4" fill="${skin}" stroke="${stroke}" stroke-width="1.5"/>`;}
+  return `<svg viewBox="0 0 86 88">${f}<rect x="18" y="43" width="54" height="34" rx="17" fill="${skin}" stroke="${stroke}" stroke-width="2.6"/>${th}${m?`<text x="72" y="18" font-size="15" font-weight="800" fill="#7869b8">${m}</text>`:''}</svg>`;
+}
+function renderLibrary(){
+  const q=search.value.trim().toLowerCase();
+  const f=entries.filter(i=>(activeFilter==='all'||i.group===activeFilter)&&`${i.name} ${i.meaning} ${i.detail} ${i.visual}`.toLowerCase().includes(q));
+  grid.innerHTML=f.map(i=>{
+    const vis=i.group==='alphabet'?`<span class="sign-visual sign-photo"><img loading="lazy" src="https://www.signlanguageforum.com/hands/v6/asl/${i.visual.toLowerCase()}.webp" alt="${i.visual}" onerror="this.parentElement.textContent='${i.visual}'"></span>`:i.group==='numbers'?`<span class="sign-visual number-art">${numberSignSvg(i.number)}</span><span class="number-hand-note">schematic cue</span>`:`<span class="sign-visual">${i.visual}</span>`;
+    return `<article class="sign-card"><span class="mini-tag">${i.group.toUpperCase()}</span>${vis}<strong>${i.name}</strong><small>${i.meaning}</small><small class="detail">${i.detail}</small></article>`;
+  }).join('');
+  count.textContent=`Showing ${f.length} of ${entries.length} entries`;total.textContent=`${entries.length} entries`;empty.style.display=f.length?'none':'block';
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderLibrary();});
+search.oninput=renderLibrary;renderLibrary();
+
+const reviewItems=[
+ {term:'HELLO',topic:'Greeting',prompt:'How do you begin in ASL?',note:'Flat-B hand near forehead moving outward.'},
+ {term:'GOODBYE',topic:'Greeting',prompt:'How does ASL goodbye work?',note:'Open hand folding fingers toward palm.'},
+ {term:'NICE TO MEET YOU',topic:'Introduction',prompt:'Two-part phrase?',note:'NICE slides across palm, then MEET brings index fingers together.'},
+ {term:'HOW ARE YOU?',topic:'Question',prompt:'What marks the question?',note:'Facial grammar and furrowed eyebrows.'},
+ {term:'DEAF',topic:'Identity',prompt:'Common location sequence?',note:'Moves between ear and mouth.'},
+ {term:'HEARING',topic:'Identity',prompt:'Reverse of DEAF?',note:'No — has its own form.'},
+ {term:'THANK YOU',topic:'Courtesy',prompt:'Recall direction?',note:'Flat hand from lips forward and down.'},
+ {term:'PLEASE',topic:'Courtesy',prompt:'How to sign politely?',note:'Flat hand rubbing circles on chest.'},
+ {term:'SORRY',topic:'Courtesy',prompt:'Apology sign?',note:'Circular motion on chest.'},
+ {term:'HELP',topic:'Everyday',prompt:'Asking for assistance?',note:'Check a video dictionary for handshape.'},
+ {term:'MORE',topic:'Everyday',prompt:'Asking for more?',note:'Fingertips tap together.'},
+ {term:'FINISHED',topic:'Everyday',prompt:'Communicate done?',note:'Five-hands flick outward.'}
+];
+let rQ=[...reviewItems],rKnown=0,rRev=false;const el=id=>document.getElementById(id);
+function updRev(){const d=rQ.length===0,c=rQ[0];el('reviewComplete').style.display=d?'block':'none';el('reviewTerm').textContent=d?'✓':c.term;el('reviewTopic').textContent=d?'COMPLETE':c.topic.toUpperCase();el('reviewPrompt').textContent=d?'All cards reviewed.':c.prompt;el('reviewNote').textContent=d?'':c.note;el('reviewNote').hidden=!rRev||d;el('revealReview').disabled=d;el('againReview').disabled=d||rQ.length<2;el('knownReview').disabled=d;el('revealReview').textContent=rRev?'Hide note':'Reveal note';el('reviewCounter').textContent=d?'Done':`${rKnown+1} / ${reviewItems.length}`;el('reviewKnown').textContent=rKnown;el('reviewRemaining').textContent=rQ.length;el('reviewProgressBar').style.width=`${Math.round(rKnown/reviewItems.length*100)}%`;}
+el('revealReview').onclick=()=>{rRev=!rRev;updRev();};el('knownReview').onclick=()=>{if(!rQ.length)return;rQ.shift();rKnown++;rRev=false;updRev();};el('againReview').onclick=()=>{if(rQ.length<2)return;rQ.push(rQ.shift());rRev=false;updRev();};el('restartReview').onclick=()=>{rQ=[...reviewItems];rKnown=0;rRev=false;updRev();};updRev();
+
+const quizItems=[{emoji:'👋',answer:'Hello'},{emoji:'👍',answer:'Yes'},{emoji:'👎',answer:'No'},{emoji:'✌️',answer:'Peace'},{emoji:'☝️',answer:'I'},{emoji:'✊',answer:'Stop'},{emoji:'🤟',answer:'I love you'}];
+let qOrd=[...quizItems].sort(()=>Math.random()-.5),qIdx=0,qScore=0,qAns=false;
+function renderQ(){qAns=false;const it=qOrd[qIdx];el('questionNumber').textContent=`${qIdx+1} / ${qOrd.length}`;el('practiceSymbol').textContent=it.emoji;el('practiceFeedback').textContent='';el('nextQuestion').disabled=true;el('practiceOptions').innerHTML='';[...quizItems.filter(x=>x.answer!==it.answer).sort(()=>Math.random()-.5).slice(0,3),it].sort(()=>Math.random()-.5).forEach(ch=>{const b=document.createElement('button');b.className='option-btn';b.textContent=ch.answer;b.onclick=()=>{if(qAns)return;qAns=true;[...el('practiceOptions').children].forEach(o=>{o.disabled=true;if(o.textContent===it.answer)o.classList.add('correct');});if(ch.answer===it.answer){qScore++;el('practiceFeedback').textContent='Correct!';}else{b.classList.add('wrong');el('practiceFeedback').textContent=`Answer: ${it.answer}`;}el('scoreText').textContent=`Score: ${qScore} correct`;el('nextQuestion').disabled=false;};el('practiceOptions').appendChild(b);});el('nextQuestion').style.display='inline-flex';el('restartQuiz').style.display='none';}
+el('nextQuestion').onclick=()=>{if(qIdx<qOrd.length-1){qIdx++;renderQ();}else{el('questionNumber').textContent='Done';el('practiceOptions').innerHTML='';el('practiceFeedback').textContent=`${qScore} / ${qOrd.length} correct`;el('nextQuestion').style.display='none';el('restartQuiz').style.display='inline-flex';}};
+el('restartQuiz').onclick=()=>{qOrd=[...quizItems].sort(()=>Math.random()-.5);qIdx=0;qScore=0;renderQ();};renderQ();
+
+const turns=[{partner:'Hi there! Can you greet me?',title:'Sign HELLO (open palm).',note:'Open_Palm',accept:{Open_Palm:'Hello! 👋'}},{partner:'Ready to keep chatting?',title:'Answer YES or NO.',note:'Thumb_Up / Thumb_Down',accept:{Thumb_Up:'Yes! 👍',Thumb_Down:'No. 👎'}},{partner:'Show me PEACE.',title:'Sign PEACE (victory).',note:'Victory',accept:{Victory:'Peace! ✌️'}},{partner:'How to show I / ME?',title:'Point up.',note:'Pointing_Up',accept:{Pointing_Up:'I / Me. ☝️'}},{partner:'Send a kind message.',title:'Sign I LOVE YOU.',note:'ILoveYou',accept:{ILoveYou:'I love you! 🤟'}},{partner:'What gesture means STOP?',title:'Closed fist.',note:'Closed_Fist',accept:{Closed_Fist:'Stop. ✊'}}];
+let cIdx=0,cHist=[{from:'partner',text:'Welcome!'},{from:'partner',text:turns[0].partner}];
+function renderConv(){const f=el('conversationFeed');f.innerHTML=cHist.map(m=>`<div class="chat-bubble ${m.from==='you'?'you':'partner'}"><small>${m.from==='you'?'You':'Partner'}</small><p>${m.text}</p></div>`).join('');f.scrollTop=f.scrollHeight;if(cIdx<turns.length){el('conversationPromptTitle').textContent=turns[cIdx].title;el('conversationPromptNote').textContent=turns[cIdx].note;el('conversationTurnCount').textContent=`TURN ${cIdx+1} OF ${turns.length}`;el('conversationSkipBtn').disabled=false;}else{el('conversationPromptTitle').textContent='Complete!';el('conversationPromptNote').textContent='Restart to play again.';el('conversationTurnCount').textContent='FINISHED';el('conversationSkipBtn').disabled=true;}}
+window.HandSpeakConversation={receive(cat){if(cIdx>=turns.length)return false;const rep=turns[cIdx].accept[cat];if(!rep)return false;cHist.push({from:'you',text:rep});cIdx++;cHist.push({from:'partner',text:cIdx<turns.length?turns[cIdx].partner:'Well done!'});renderConv();return true;}};
+el('conversationSkipBtn').onclick=()=>{if(cIdx>=turns.length)return;cHist.push({from:'you',text:'(Skipped)'});cIdx++;cHist.push({from:'partner',text:cIdx<turns.length?turns[cIdx].partner:'Well done!'});renderConv();};
+function restartConv(){cIdx=0;cHist=[{from:'partner',text:'Welcome!'},{from:'partner',text:turns[0].partner}];renderConv();}
+el('conversationRestartBtn').onclick=restartConv;renderConv();
+window.HandSpeakRemoteReset=()=>{el('restartReview').click();el('restartQuiz').click();restartConv();el('clearBtn').click();navigate('overview');};
+navigate(location.hash.slice(1)||'overview');
+</script>
+
+<script type="module">
+import {GestureRecognizer,FilesetResolver,DrawingUtils} from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+window.HandSpeakModelAvailable=true;
+const $=id=>document.getElementById(id),tr={Open_Palm:['Hello','👋'],Thumb_Up:['Yes','👍'],Thumb_Down:['No','👎'],Victory:['Peace','✌️'],Pointing_Up:['I','☝️'],Closed_Fist:['Stop','✊'],ILoveYou:['I love you','🤟']};
+let rec=null,st1=null,r1=null,lt1=-1,sn1='',ss1=0,la1='',laT1=0,words=[];
+let st2=null,r2=null,lt2=-1,sn2='',ss2=0,la2='',laT2=0;
+async function getRec(){const v=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');try{return await GestureRecognizer.createFromOptions(v,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1});}catch(e){return await GestureRecognizer.createFromOptions(v,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task',delegate:'CPU'},runningMode:'VIDEO',numHands:1});}}
+function renderS(){$('sentence').textContent=words.length?words.join(' '):'Recognized words will appear here.';$('sentence').classList.toggle('empty',!words.length);$('speakBtn').disabled=$('copyBtn').disabled=!words.length;}
+async function startCam(){$('startBtn').disabled=true;$('statusText').textContent='Loading model…';try{if(!rec)rec=await getRec();st1=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});$('video').srcObject=st1;await $('video').play();$('placeholder').style.display='none';$('stopBtn').disabled=false;$('statusDot').classList.add('live');$('cameraPill').textContent='Camera live';$('cameraPill').classList.add('live');$('statusText').textContent='Camera live';$('overlay').width=$('video').videoWidth||640;$('overlay').height=$('video').videoHeight||480;lt1=-1;pred1();}catch(e){$('statusText').textContent=e.message||'Camera unavailable';$('startBtn').disabled=false;}}
+function pred1(){if(!rec||$('video').readyState<2){r1=requestAnimationFrame(pred1);return;}if($('video').currentTime!==lt1){lt1=$('video').currentTime;const res=rec.recognizeForVideo($('video'),performance.now()),ctx=$('overlay').getContext('2d');ctx.clearRect(0,0,$('overlay').width,$('overlay').height);if(res.landmarks?.length){const d=new DrawingUtils(ctx);for(const lm of res.landmarks){d.drawConnectors(lm,GestureRecognizer.HAND_CONNECTIONS,{color:'#b8a8ff',lineWidth:3});d.drawLandmarks(lm,{color:'#fff',radius:2});}}const top=res.gestures?.[0]?.[0];if(top&&tr[top.categoryName]){const n=top.categoryName,[ph,em]=tr[n];$('gesture').textContent=`${em} ${n.replaceAll('_',' ')}`;$('meaning').textContent=`Meaning: ${ph}`;$('confidenceBar').style.width=`${Math.round(top.score*100)}%`;if(n!==sn1){sn1=n;ss1=performance.now();}else if(performance.now()-ss1>850&&performance.now()-laT1>1100&&n!==la1){words.push(ph);la1=n;laT1=performance.now();renderS();}}else{$('confidenceBar').style.width='0%';sn1='';la1='';}}r1=requestAnimationFrame(pred1);}
+function stopCam(){cancelAnimationFrame(r1);st1?.getTracks().forEach(t=>t.stop());st1=null;$('video').srcObject=null;$('placeholder').style.display='grid';$('stopBtn').disabled=true;$('startBtn').disabled=false;$('statusDot').classList.remove('live');$('cameraPill').textContent='Camera off';$('cameraPill').classList.remove('live');$('statusText').textContent='Camera is off';}
+async function startCam2(){$('conversationStartBtn').disabled=true;$('conversationStatusText').textContent='Loading model…';try{if(!rec)rec=await getRec();st2=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});$('conversationVideo').srcObject=st2;await $('conversationVideo').play();$('conversationPlaceholder').style.display='none';$('conversationStopBtn').disabled=false;$('conversationStatusDot').classList.add('live');$('conversationPill').textContent='Camera live';$('conversationPill').classList.add('live');$('conversationStatusText').textContent='Camera live';$('conversationOverlay').width=$('conversationVideo').videoWidth||640;$('conversationOverlay').height=$('conversationVideo').videoHeight||480;lt2=-1;pred2();}catch(e){$('conversationStatusText').textContent=e.message||'Camera unavailable';$('conversationStartBtn').disabled=false;}}
+function pred2(){if(!rec||$('conversationVideo').readyState<2){r2=requestAnimationFrame(pred2);return;}if($('conversationVideo').currentTime!==lt2){lt2=$('conversationVideo').currentTime;const res=rec.recognizeForVideo($('conversationVideo'),performance.now()),ctx=$('conversationOverlay').getContext('2d');ctx.clearRect(0,0,$('conversationOverlay').width,$('conversationOverlay').height);const top=res.gestures?.[0]?.[0];if(top&&tr[top.categoryName]){const n=top.categoryName,[ph,em]=tr[n];$('conversationDetected').textContent=`${em} ${n.replaceAll('_',' ')}`;$('conversationConfidenceBar').style.width=`${Math.round(top.score*100)}%`;if(n!==sn2){sn2=n;ss2=performance.now();}else if(performance.now()-ss2>850&&performance.now()-laT2>1100&&n!==la2){window.HandSpeakConversation.receive(n);la2=n;laT2=performance.now();}}else{sn2='';la2='';$('conversationConfidenceBar').style.width='0%';}}r2=requestAnimationFrame(pred2);}
+function stopCam2(){cancelAnimationFrame(r2);st2?.getTracks().forEach(t=>t.stop());st2=null;$('conversationVideo').srcObject=null;$('conversationPlaceholder').style.display='grid';$('conversationStopBtn').disabled=true;$('conversationStartBtn').disabled=false;$('conversationStatusDot').classList.remove('live');$('conversationPill').textContent='Camera off';$('conversationPill').classList.remove('live');$('conversationStatusText').textContent='Camera is off';}
+window.HandSpeakStopAllCameras=()=>{if(st1)stopCam();if(st2)stopCam2();};
+$('startBtn').onclick=startCam;$('stopBtn').onclick=stopCam;$('conversationStartBtn').onclick=startCam2;$('conversationStopBtn').onclick=stopCam2;
+$('clearBtn').onclick=()=>{words=[];la1='';renderS();};
+$('speakBtn').onclick=()=>{if(words.length&&'speechSynthesis'in window)speechSynthesis.speak(new SpeechSynthesisUtterance(words.join(' ')));};
+$('copyBtn').onclick=()=>navigator.clipboard?.writeText(words.join(' '));
+window.addEventListener('handspeak:routechange',e=>{if(e.detail?.page!=='studio'&&st1)stopCam();if(e.detail?.page!=='conversation'&&st2)stopCam2();});
+renderS();
+</script>
+
+<script>
+// Kiosk, Guided Demo & Action-Triggered Master Permission Gate
+(function(){
+  const $=id=>document.getElementById(id),b=document.body;
+  window.HandSpeakSetKiosk=on=>b.classList.toggle('kiosk-mode',!!on);
+  $('enterKioskBtn')?.addEventListener('click',()=>{b.classList.add('kiosk-mode');document.documentElement.requestFullscreen?.().catch(()=>{});});
+  $('exitKioskBtn')?.addEventListener('click',()=>{b.classList.remove('kiosk-mode');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});});
+  document.querySelectorAll('[data-kiosk-route]').forEach(btn=>btn.onclick=()=>navigate(btn.dataset.kioskRoute));
+
+  const samples=[{key:'Open_Palm',name:'Open palm',emoji:'👋',phrase:'Hello'},{key:'Thumb_Up',name:'Thumbs up',emoji:'👍',phrase:'Yes'},{key:'Thumb_Down',name:'Thumbs down',emoji:'👎',phrase:'No'},{key:'Victory',name:'Victory',emoji:'✌️',phrase:'Peace'},{key:'Pointing_Up',name:'Pointing up',emoji:'☝️',phrase:'I'},{key:'Closed_Fist',name:'Closed fist',emoji:'✊',phrase:'Stop'},{key:'ILoveYou',name:'I love you',emoji:'🤟',phrase:'I love you'}];
+  const sw=[];
+  samples.forEach(s=>{
+    const c1=document.createElement('button');c1.type='button';c1.className='demo-chip';c1.textContent=`${s.emoji} ${s.name}`;c1.onclick=()=>{sw.push(s.phrase);$('gesture').textContent=`${s.emoji} ${s.name}`;$('meaning').textContent=`Demo: ${s.phrase}`;$('sentence').textContent=sw.join(' ');$('sentence').classList.remove('empty');};$('studioDemoButtons').appendChild(c1);
+    const c2=document.createElement('button');c2.type='button';c2.className='demo-chip';c2.textContent=`${s.emoji} ${s.name}`;c2.onclick=()=>{const ok=window.HandSpeakConversation?.receive(s.key);$('conversationDemoStatus').textContent=ok?`Added: ${s.phrase}`:`Not matching current prompt.`;};$('conversationDemoButtons').appendChild(c2);
+  });
+  $('startStudioDemoBtn').onclick=()=>{$('studioDemoTools').hidden=false;$('stopStudioDemoBtn').hidden=false;$('startStudioDemoBtn').hidden=true;};
+  $('stopStudioDemoBtn').onclick=()=>{$('studioDemoTools').hidden=true;$('stopStudioDemoBtn').hidden=true;$('startStudioDemoBtn').hidden=false;sw.length=0;};
+  $('resetStudioDemoBtn').onclick=()=>{sw.length=0;$('sentence').textContent='Recognized words will appear here.';$('sentence').classList.add('empty');};
+  $('speakStudioDemoBtn').onclick=()=>{if(sw.length&&'speechSynthesis'in window)speechSynthesis.speak(new SpeechSynthesisUtterance(sw.join(' ')));};
+  $('copyStudioDemoBtn').onclick=()=>navigator.clipboard?.writeText(sw.join(' '));
+
+  // Action-triggered Master Permission Bridge
+  const APP_ID='handspeak',KEY='hs_master_state_v1',CH='hs_master_channel_v1';
+  let approved=false,localUnlock=false,lastReset=null,pendingAction=null,ch=null;
+  try{ch=new BroadcastChannel(CH);}catch(e){}
+
+  function fastHash(s){let a=0xdeadbeef^s.length,b=0x41c6ce57^s.length;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36);}
+  function codeFor(id){const d=new Date(),st=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,r=fastHash(`${id}:${st}:HS-EXHIBITION-KEY`);let n=0;for(let i=0;i<r.length;i++)n=(n*37+r.charCodeAt(i))%900000;return String(100000+n);}
+  function send(type){const m={type,appId:APP_ID,appName:'HandSpeak Studio'};if(ch)ch.postMessage(m);if(parent!==window)parent.postMessage(m,'*');if(opener)opener.postMessage(m,'*');}
+  function isAllowed(){return approved||localUnlock;}
+
+  function openGate(actionLabel){
+    $('gateActionLabel').textContent='Action: '+actionLabel;
+    $('gateStatusText').textContent='Asking Master Control for permission…';
+    $('masterGate').classList.add('open');
+    send('HS_PERMISSION_REQUEST');
+  }
+  function closeGate(){ $('masterGate').classList.remove('open'); }
+  function finishPending(){
+    closeGate();
+    if(pendingAction){ const fn=pendingAction; pendingAction=null; fn(); }
+  }
+
+  function sync(d){
+    const a=d?.apps?.[APP_ID];if(!a)return;
+    if(lastReset===null)lastReset=a.resetNonce||0;else if((a.resetNonce||0)!==lastReset){lastReset=a.resetNonce||0;window.HandSpeakRemoteReset?.();}
+    window.HandSpeakSetKiosk?.(!!a.kiosk);
+    approved=(a.status==='approved'&&(!a.expiresAt||Date.now()<a.expiresAt));
+    if(approved){
+      localUnlock=false;
+      $('masterHeaderPill').textContent='Master · Approved';$('masterHeaderPill').className='pill live';
+      if($('masterGate').classList.contains('open'))finishPending();
+    }else if(!localUnlock){
+      window.HandSpeakStopAllCameras?.();
+      $('masterHeaderPill').textContent=a.status==='denied'?'Master · Denied':'Master · Approval needed';
+      $('masterHeaderPill').className='pill warn';
+      if($('masterGate').classList.contains('open')){
+        $('gateStatusText').textContent=a.status==='denied'?'Permission denied by Master Control.':'Waiting for approval from Master Control…';
+      }
+    }
+  }
+
+  // Intercept any click/action when not yet approved
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#masterGate'))return;
+    if(isAllowed())return;
+    const act=e.target.closest('button, a, .filter-btn, .option-btn, .demo-chip');
+    if(!act)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const label=(act.textContent||act.getAttribute('aria-label')||'Action').replace(/\s+/g,' ').trim().slice(0,42);
+    pendingAction=()=>act.click();
+    openGate(label);
+  },true);
+
+  $('librarySearch')?.addEventListener('focus',e=>{
+    if(isAllowed())return;
+    e.target.blur();
+    pendingAction=()=>$('librarySearch').focus();
+    openGate('Search library');
+  });
+
+  $('gateRequestBtn').onclick=()=>{ $('gateStatusText').textContent='Permission request sent to Master Control…'; send('HS_PERMISSION_REQUEST'); };
+  $('gateCancelBtn').onclick=()=>{ pendingAction=null; closeGate(); };
+  $('gateCodeBtn').onclick=()=>{
+    if($('gateCodeInput').value.trim()===codeFor(APP_ID)){
+      localUnlock=true;$('gateCodeError').textContent='';$('gateCodeInput').value='';
+      $('masterHeaderPill').textContent='Station Code · Unlocked';$('masterHeaderPill').className='pill reference';
+      finishPending();
+    }else $('gateCodeError').textContent='Invalid Station Code.';
+  };
+  $('gateCodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('gateCodeBtn').click();});
+
+  if(ch)ch.onmessage=e=>e.data?.type==='HS_MASTER_SYNC'&&sync(e.data);
+  addEventListener('message',e=>e.data?.type==='HS_MASTER_SYNC'&&sync(e.data));
+  addEventListener('storage',e=>e.key===KEY&&sync(JSON.parse(e.newValue||'{}')));
+  try{sync(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+  send('HS_APP_HELLO');
+  setInterval(()=>{send('HS_APP_HEARTBEAT');try{sync(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}},5000);
+})();
+</script>
+</body>
+</html>
